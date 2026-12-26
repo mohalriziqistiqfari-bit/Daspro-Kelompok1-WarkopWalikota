@@ -176,3 +176,10 @@ def riziq_hitung_diskon_biaya(riziq_subtotal, riziq_jumlah_kopi_susu):
         riziq_biaya_layanan = 0
 
     return riziq_diskon, riziq_biaya_layanan
+
+
+
+# ============================================================
+# Pembuat: cha - Anggota 3
+# Tugas: Validasi kode voucher berdasarkan aturan string Kelompok 1
+# ============================================================
