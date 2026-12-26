@@ -198,3 +198,7 @@ def cha_cek_voucher(cha_kode_voucher, cha_nama_pelanggan):
     if len(cha_kode_bersih) != 8:
         return False
         
+ cha_awalan_nama = cha_nama_bersih[0:3]
+    cha_awalan_kode = cha_kode_bersih[0:3]
+    if cha_awalan_kode != cha_awalan_nama:
+        return False
