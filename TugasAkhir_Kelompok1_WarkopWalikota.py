@@ -377,3 +377,67 @@ while jalan:
             harga_menu,
             stok_menu
         )
+
+        # Jika pelanggan batal memesan (keranjang kosong), kembali ke menu utama
+        if len(nama_pesan) == 0:
+            print("Tidak ada pesanan. Kembali ke menu utama.")
+            continue
+
+        # Hitung total belanja awal (subtotal) dan total gelas Kopi Susu Gula Aren
+        subtotal = 0
+        jumlah_kopi_susu = 0
+        i = 0
+        while i < len(nama_pesan):
+            subtotal = subtotal + subtotal_pesan[i]
+            if nama_pesan[i] == "Kopi Susu Gula Aren":
+                jumlah_kopi_susu = jumlah_kopi_susu + jumlah_pesan[i]
+            i = i + 1
+
+        # Panggil Fungsi 2 (riziq) untuk menghitung diskon khusus & biaya layanan
+        diskon, biaya_layanan = riziq_hitung_diskon_biaya(subtotal, jumlah_kopi_susu)
+
+        # Input dan pengecekan voucher promo
+        print()
+        print("Subtotal sementara: Rp", subtotal)
+        kode_voucher = input("Masukkan kode voucher (kosongkan jika tidak ada): ").strip()
+        potongan_voucher = 0
+        if kode_voucher != "":
+            # Panggil Fungsi 3 (cha) untuk validasi string voucher
+            voucher_valid = cha_cek_voucher(kode_voucher, nama_pelanggan)
+            if voucher_valid:
+                potongan_voucher = 5000
+                print("Voucher VALID! Potongan Rp 5.000.")
+            else:
+                potongan_voucher = 0
+                print("Voucher TIDAK valid. Potongan Rp 0.")
+        else:
+            print("Tidak menggunakan voucher.")
+
+        # Hitung total akhir yang harus dibayar pelanggan (pastikan tidak minus)
+        total_bayar = subtotal - diskon + biaya_layanan - potongan_voucher
+        if total_bayar < 0:
+            total_bayar = 0
+
+        # Panggil Fungsi 4 (laily) mode "simpan" untuk cetak struk & simpan ke file
+        laily_laporan_harian(
+            "simpan",
+            nama_pelanggan,
+            nama_pesan,
+            harga_pesan,
+            jumlah_pesan,
+            subtotal_pesan,
+            subtotal,
+            diskon,
+            biaya_layanan,
+            potongan_voucher,
+            total_bayar
+        )
+
+    elif pilihan_utama == "2":
+        # Panggil Fungsi 4 (laily) mode "tutup" untuk rekap total pendapatan harian
+        laily_laporan_harian("tutup", "", [], [], [], [], 0, 0, 0, 0, 0)
+        print("Kasir ditutup. Terima kasih!")
+        jalan = False  # Hentikan perulangan while utama
+
+    else:
+        print("Pilihan tidak valid. Silakan pilih 1 atau 2.")
