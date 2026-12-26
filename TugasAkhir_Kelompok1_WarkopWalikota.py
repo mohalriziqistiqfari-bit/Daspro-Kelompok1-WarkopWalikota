@@ -146,4 +146,12 @@ def fadel_proses_pesanan(
         else:
             print("Pesanan dibatalkan.")
 
+ # Tanya apakah pelanggan masih ingin menambah menu lain
+        fadel_tanya_lagi = input("Tambah pesanan lain? (y/n): ").strip().lower()
+        if fadel_tanya_lagi == "y":
+            fadel_lanjut = "y"
+        else:
+            fadel_lanjut = "n"
 
+    # Kembalikan seluruh data keranjang pesanan ke program utama
+    return fadel_nama_pesan, fadel_harga_pesan, fadel_jumlah_pesan, fadel_subtotal_pesan
