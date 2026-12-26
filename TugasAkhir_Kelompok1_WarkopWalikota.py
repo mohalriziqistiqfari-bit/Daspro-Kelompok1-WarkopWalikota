@@ -32,3 +32,32 @@ nama_menu = [
 kategori_menu = ["Minuman Dingin", "Minuman Dingin", "Makanan", "Makanan"]
 harga_menu = [15000, 12000, 18000, 10000]
 stok_menu = [10, 8, 5, 12]
+
+# ============================================================
+# Pembuat: Fadel Mohamad N Hali (NIM: 246250057) - Anggota 1
+# Tugas: Menampilkan menu, menerima pesanan, validasi input,
+#        dan memperbarui stok secara real-time
+# ============================================================
+def fadel_proses_pesanan(
+    fadel_kode_menu,
+    fadel_nama_menu,
+    fadel_kategori_menu,
+    fadel_harga_menu,
+    fadel_stok_menu
+): 
+    # List paralel sementara untuk menampung keranjang belanja 1 pelanggan
+    fadel_nama_pesan = []
+    fadel_harga_pesan = []
+    fadel_jumlah_pesan = []
+    fadel_subtotal_pesan = []
+
+    # Perulangan utama agar pelanggan bisa memesan lebih dari 1 jenis menu
+    fadel_lanjut = "y"
+    while fadel_lanjut == "y":
+        # Menampilkan header tabel menu
+        print()
+        print("=" * 72)
+        print("DAFTAR MENU WARKOP WALIKOTA")
+        print("=" * 72)
+        print("Kode | Nama Menu                    | Kategori        | Harga    | Stok")
+        print("-" * 72)
