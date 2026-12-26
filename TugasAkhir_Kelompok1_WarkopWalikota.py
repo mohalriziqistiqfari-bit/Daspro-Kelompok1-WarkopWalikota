@@ -189,6 +189,11 @@ def cha_cek_voucher(cha_kode_voucher, cha_nama_pelanggan):
     cha_kode_bersih = cha_kode_voucher.strip().upper()
     cha_nama_bersih = cha_nama_pelanggan.strip().upper()
 
+     # Syarat b: Nama pelanggan minimal 3 huruf & 3 karakter pertama voucher wajib sama
+    # dengan 3 huruf depan nama pelanggan (KAPITAL) sesuai aturan Kelompok 1
+    if len(cha_nama_bersih) < 3:
+        return False
+        
     # Syarat a: Panjang string kode voucher wajib tepat 8 karakter
     if len(cha_kode_bersih) != 8:
         return False
