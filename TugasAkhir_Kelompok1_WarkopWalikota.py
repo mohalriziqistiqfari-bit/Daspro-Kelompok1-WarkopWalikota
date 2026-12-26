@@ -335,3 +335,45 @@ def laily_laporan_harian(
         print("Total Pendapatan Harian : Rp", laily_total_pendapatan)
         print("=" * 50)
         print("Detail laporan tersimpan di", laily_nama_file)
+
+
+# ============================================================
+# PROGRAM UTAMA (MAIN LOOP SHIFT HARIAN KASIR)
+# ============================================================
+# Buat file laporan kosong di awal jika belum ada agar tidak error saat dibaca nanti
+file_awal = open("laporan_warkop_walikota.txt", "a")
+file_awal.close()
+
+print("=" * 50)
+print("   SELAMAT DATANG DI WARKOP WALIKOTA")
+print("          Sistem Kasir - Kelompok 1")
+print("=" * 50)
+
+# Loop shift harian kasir (berjalan terus sampai memilih menu 2: Tutup Kasir)
+jalan = True
+while jalan:
+    print()
+    print("MENU UTAMA:")
+    print("1. Layani Pelanggan Baru")
+    print("2. Tutup Kasir")
+    pilihan_utama = input("Pilih menu (1/2): ").strip()
+
+    if pilihan_utama == "1":
+        print()
+        print("-" * 50)
+        print("LAYANI PELANGGAN BARU")
+        print("-" * 50)
+
+        nama_pelanggan = input("Masukkan nama pelanggan: ").strip()
+        # Nama default jika kasir langsung menekan Enter
+        if nama_pelanggan == "":
+            nama_pelanggan = "Pelanggan"
+
+        # Panggil Fungsi 1 (fadel) untuk mencatat pesanan & update stok
+        nama_pesan, harga_pesan, jumlah_pesan, subtotal_pesan = fadel_proses_pesanan(
+            kode_menu,
+            nama_menu,
+            kategori_menu,
+            harga_menu,
+            stok_menu
+        )
