@@ -202,3 +202,20 @@ def cha_cek_voucher(cha_kode_voucher, cha_nama_pelanggan):
     cha_awalan_kode = cha_kode_bersih[0:3]
     if cha_awalan_kode != cha_awalan_nama:
         return False
+
+ # Syarat c: 2 karakter terakhir (indeks 6 dan 7) wajib angka,
+    # dan jumlahnya = 5 (digit akhir NIM ketua)
+    cha_digit1 = cha_kode_bersih[6]
+    cha_digit2 = cha_kode_bersih[7]
+    if not cha_digit1.isdigit():
+        return False
+    if not cha_digit2.isdigit():
+        return False
+
+    # Jumlahkan kedua digit terakhir dan pastikan hasilnya sama dengan 5
+    cha_jumlah_digit = int(cha_digit1) + int(cha_digit2)
+    if cha_jumlah_digit != 5:
+        return False
+
+    # Jika lolos semua syarat di atas, kembalikan True
+    return True
