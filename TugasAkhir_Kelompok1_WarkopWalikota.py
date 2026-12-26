@@ -118,3 +118,19 @@ def fadel_proses_pesanan(
         if not fadel_jumlah_input.isdecimal():
             print("Input jumlah harus berupa angka.")
             continue
+
+# Konversi string angka ke integer dan cek batas minimum serta ketersediaan stok
+        fadel_jumlah = int(fadel_jumlah_input)
+        if fadel_jumlah <= 0:
+            print("Jumlah porsi harus lebih dari 0.")
+            continue
+        if fadel_jumlah > fadel_stok_menu[fadel_index]:
+            print("Stok tidak mencukupi. Sisa stok:", fadel_stok_menu[fadel_index])
+            continue
+
+        # Hitung subtotal item dan tampilkan ringkasan sebelum konfirmasi
+        fadel_subtotal_item = fadel_harga_menu[fadel_index] * fadel_jumlah
+        print("Pesanan:", fadel_nama_menu[fadel_index], "x",
+              fadel_jumlah, "= Rp", fadel_subtotal_item)
+        fadel_konfirmasi = input("Konfirmasi tambah pesanan ini? (y/n): ").strip().lower()
+
