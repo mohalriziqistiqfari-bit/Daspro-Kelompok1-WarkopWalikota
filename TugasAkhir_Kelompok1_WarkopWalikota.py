@@ -134,3 +134,16 @@ def fadel_proses_pesanan(
               fadel_jumlah, "= Rp", fadel_subtotal_item)
         fadel_konfirmasi = input("Konfirmasi tambah pesanan ini? (y/n): ").strip().lower()
 
+ if fadel_konfirmasi == "y":
+            # Kurangi stok pada list paralel secara real-time saat dikonfirmasi
+            fadel_stok_menu[fadel_index] = fadel_stok_menu[fadel_index] - fadel_jumlah
+            # Masukkan detail pesanan ke list keranjang belanja
+            fadel_nama_pesan.append(fadel_nama_menu[fadel_index])
+            fadel_harga_pesan.append(fadel_harga_menu[fadel_index])
+            fadel_jumlah_pesan.append(fadel_jumlah)
+            fadel_subtotal_pesan.append(fadel_subtotal_item)
+            print("Pesanan berhasil ditambahkan.")
+        else:
+            print("Pesanan dibatalkan.")
+
+
