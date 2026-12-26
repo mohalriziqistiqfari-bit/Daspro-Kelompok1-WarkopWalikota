@@ -168,3 +168,11 @@ def riziq_hitung_diskon_biaya(riziq_subtotal, riziq_jumlah_kopi_susu):
     if riziq_subtotal > 50000:
         # Pembagian bulat // agar hasil tetap int
         riziq_diskon = riziq_subtotal * 10 // 100
+
+
+    # Aturan Kelompok 1: Biaya layanan Rp 2.000, gratis (Rp 0) jika Kopi Susu > 2 gelas
+    riziq_biaya_layanan = 2000
+    if riziq_jumlah_kopi_susu > 2:
+        riziq_biaya_layanan = 0
+
+    return riziq_diskon, riziq_biaya_layanan
