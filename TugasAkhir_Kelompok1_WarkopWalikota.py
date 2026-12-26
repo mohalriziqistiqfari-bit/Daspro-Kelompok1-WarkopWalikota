@@ -219,3 +219,24 @@ def cha_cek_voucher(cha_kode_voucher, cha_nama_pelanggan):
 
     # Jika lolos semua syarat di atas, kembalikan True
     return True
+
+
+# ============================================================
+# Pembuat: laily - Anggota 4
+# Tugas: Mencetak struk, menyimpan laporan (mode 'a'),
+#        dan merekap pendapatan (mode 'r')
+# ============================================================
+def laily_laporan_harian(
+    laily_mode,
+    laily_nama_pelanggan,
+    laily_nama_pesan,
+    laily_harga_pesan,
+    laily_jumlah_pesan,
+    laily_subtotal_pesan,
+    laily_subtotal,
+    laily_diskon,
+    laily_biaya_layanan,
+    laily_potongan_voucher,
+    laily_total_bayar
+):
+    laily_nama_file = "laporan_warkop_walikota.txt"
