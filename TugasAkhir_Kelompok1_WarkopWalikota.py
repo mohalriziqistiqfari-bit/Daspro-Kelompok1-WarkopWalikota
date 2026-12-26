@@ -76,3 +76,25 @@ def fadel_proses_pesanan(
 
         # Meminta input kode menu dari kasir
         fadel_kode_input = input("Masukkan kode menu (0 untuk selesai): ").strip()
+
+
+# Jika kasir mengetik '0', cek apakah sudah ada pesanan atau belum
+        if fadel_kode_input == "0":
+            if len(fadel_nama_pesan) == 0:
+                print("Belum ada pesanan.")
+                fadel_lanjut_tanya = input("Ingin memesan? (y/n): ").strip().lower()
+                if fadel_lanjut_tanya == "y":
+                    fadel_lanjut = "y"
+                    continue
+                fadel_lanjut = "n"
+                break
+            fadel_lanjut = "n"
+            break
+
+        # Mencari posisi indeks menu di dalam list kode_menu secara manual (tanpa .index())
+        fadel_index = -1
+        fadel_i = 0
+        while fadel_i < len(fadel_kode_menu):
+            if fadel_kode_menu[fadel_i] == fadel_kode_input:
+                fadel_index = fadel_i
+            fadel_i = fadel_i + 1
