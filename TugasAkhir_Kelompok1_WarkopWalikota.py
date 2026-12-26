@@ -188,3 +188,8 @@ def cha_cek_voucher(cha_kode_voucher, cha_nama_pelanggan):
     # Ubah voucher dan nama pelanggan ke huruf KAPITAL dan hapus spasi berlebih
     cha_kode_bersih = cha_kode_voucher.strip().upper()
     cha_nama_bersih = cha_nama_pelanggan.strip().upper()
+
+    # Syarat a: Panjang string kode voucher wajib tepat 8 karakter
+    if len(cha_kode_bersih) != 8:
+        return False
+        
