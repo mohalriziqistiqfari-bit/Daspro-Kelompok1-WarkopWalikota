@@ -240,3 +240,38 @@ def laily_laporan_harian(
     laily_total_bayar
 ):
     laily_nama_file = "laporan_warkop_walikota.txt"
+
+
+    # MODE 1: Mencetak struk ke terminal & menyimpannya ke file .txt
+    if laily_mode == "simpan":
+        # Merangkai format teks struk baris demi baris
+        laily_garis = "=" * 50
+        laily_teks = ""
+        laily_teks = laily_teks + laily_garis + "\n"
+        laily_teks = laily_teks + "        STRUK WARKOP WALIKOTA\n"
+        laily_teks = laily_teks + laily_garis + "\n"
+        laily_teks = laily_teks + "Nama Pelanggan : " + laily_nama_pelanggan + "\n"
+        laily_teks = laily_teks + "-" * 50 + "\n"
+        laily_teks = laily_teks + "Pesanan:\n"
+
+        # Loop untuk menuliskan setiap item yang dibeli pelanggan
+        laily_i = 0
+        while laily_i < len(laily_nama_pesan):
+            laily_baris = str(laily_i + 1) + ". " + laily_nama_pesan[laily_i]
+            laily_baris = laily_baris + " x" + str(laily_jumlah_pesan[laily_i])
+            laily_baris = laily_baris + " @Rp " + str(laily_harga_pesan[laily_i])
+            laily_baris = laily_baris + " = Rp " + str(laily_subtotal_pesan[laily_i]) + "\n"
+            laily_teks = laily_teks + laily_baris
+            laily_i = laily_i + 1
+
+        # Menambahkan rincian subtotal, diskon, biaya layanan, voucher, dan total bayar
+        laily_teks = laily_teks + "-" * 50 + "\n"
+        laily_teks = laily_teks + "Subtotal          : Rp " + str(laily_subtotal) + "\n"
+        laily_teks = laily_teks + "Diskon (10%)      : Rp " + str(laily_diskon) + "\n"
+        laily_teks = laily_teks + "Biaya Layanan     : Rp " + str(laily_biaya_layanan) + "\n"
+        laily_teks = laily_teks + "Potongan Voucher  : Rp " + str(laily_potongan_voucher) + "\n"
+        laily_teks = laily_teks + "TOTAL BAYAR       : Rp " + str(laily_total_bayar) + "\n"
+        laily_teks = laily_teks + laily_garis + "\n"
+        laily_teks = laily_teks + "Terima kasih atas kunjungan Anda!\n"
+        laily_teks = laily_teks + laily_garis + "\n\n"
+
