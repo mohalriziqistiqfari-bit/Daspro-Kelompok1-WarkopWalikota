@@ -61,3 +61,18 @@ def fadel_proses_pesanan(
         print("=" * 72)
         print("Kode | Nama Menu                    | Kategori        | Harga    | Stok")
         print("-" * 72)
+ # Menampilkan seluruh isi list paralel menu dan sisa stok saat ini
+        fadel_i = 0
+        while fadel_i < len(fadel_kode_menu):
+            print(
+                fadel_kode_menu[fadel_i].ljust(4), "|",
+                fadel_nama_menu[fadel_i].ljust(28), "|",
+                fadel_kategori_menu[fadel_i].ljust(15), "|",
+                ("Rp " + str(fadel_harga_menu[fadel_i])).ljust(8), "|",
+                str(fadel_stok_menu[fadel_i])
+            )
+            fadel_i = fadel_i + 1
+        print("-" * 72)
+
+        # Meminta input kode menu dari kasir
+        fadel_kode_input = input("Masukkan kode menu (0 untuk selesai): ").strip()
