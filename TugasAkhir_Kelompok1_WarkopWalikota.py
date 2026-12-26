@@ -161,3 +161,10 @@ def fadel_proses_pesanan(
 # Pembuat: riziq - Anggota 2
 # Tugas: Menghitung diskon khusus & biaya tambahan sesuai aturan Kelompok 1
 # ============================================================
+
+def riziq_hitung_diskon_biaya(riziq_subtotal, riziq_jumlah_kopi_susu):
+    # Aturan Kelompok 1: Diskon 10% jika subtotal belanja > Rp 50.000
+    riziq_diskon = 0
+    if riziq_subtotal > 50000:
+        # Pembagian bulat // agar hasil tetap int
+        riziq_diskon = riziq_subtotal * 10 // 100
