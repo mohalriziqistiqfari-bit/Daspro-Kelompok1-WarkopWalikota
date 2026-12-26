@@ -1,6 +1,3 @@
-# Daspro-Kelompok1-WarkopWalikota
-
-
 # Warkop Walikota — Sistem Kasir Terminal
 
 Program kasir berbasis terminal untuk **Warkop Walikota** yang dibuat sebagai tugas akhir Mata Kuliah Dasar Pemrograman oleh **Kelompok 1**. Program membantu kasir mencatat pesanan pelanggan, memeriksa ketersediaan stok, menghitung diskon dan biaya layanan, memvalidasi voucher, mencetak struk, serta merekap transaksi dari file laporan.
