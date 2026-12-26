@@ -275,3 +275,53 @@ def laily_laporan_harian(
         laily_teks = laily_teks + "Terima kasih atas kunjungan Anda!\n"
         laily_teks = laily_teks + laily_garis + "\n\n"
 
+        # Cetak struk ke layar terminal
+        print()
+        print(laily_teks)
+
+        # Buka file dengan mode 'a' (append) agar data baru ditambahkan
+        # di bawah tanpa menimpa data lama
+        laily_file = open(laily_nama_file, "a")
+        laily_file.write(laily_teks)
+        laily_file.close()
+        print("Struk berhasil disimpan ke", laily_nama_file)
+
+    # MODE 2: Membaca ulang file .txt saat TUTUP KASIR
+    # untuk menghitung total pendapatan harian
+    elif laily_mode == "tutup":
+        # Buka mode 'a' lalu tutup untuk memastikan file ada
+        laily_file_buat = open(laily_nama_file, "a")
+        laily_file_buat.close()
+
+        # Baca seluruh isi file laporan menggunakan mode 'r' (read)
+        laily_file_baca = open(laily_nama_file, "r")
+        laily_isi = laily_file_baca.read()
+        laily_file_baca.close()
+
+        # Jika file masih kosong, tampilkan pendapatan Rp 0
+        if laily_isi.strip() == "":
+            print()
+            print("=" * 50)
+            print("LAPORAN HARIAN WARKOP WALIKOTA")
+            print("=" * 50)
+            print("Belum ada transaksi hari ini.")
+            print("Total Pendapatan Harian: Rp 0")
+            print("=" * 50)
+            return
+
+        # Pecah isi file per baris, lalu cari baris
+        # "TOTAL BAYAR       : Rp " untuk dijumlahkan
+        laily_total_pendapatan = 0
+        laily_jumlah_transaksi = 0
+        laily_baris_list = laily_isi.split("\n")
+        laily_i = 0
+        while laily_i < len(laily_baris_list):
+            laily_baris = laily_baris_list[laily_i]
+            laily_penanda = "TOTAL BAYAR       : Rp "
+            if laily_baris.startswith(laily_penanda):
+                # Ambil angka di belakang teks penanda menggunakan string slicing
+                laily_nilai_str = laily_baris[len(laily_penanda):].strip()
+                if laily_nilai_str.isdigit():
+                    laily_total_pendapatan = laily_total_pendapatan + int(laily_nilai_str)
+                    laily_jumlah_transaksi = laily_jumlah_transaksi + 1
+            laily_i = laily_i + 1
