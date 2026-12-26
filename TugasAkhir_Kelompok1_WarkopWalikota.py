@@ -155,3 +155,9 @@ def fadel_proses_pesanan(
 
     # Kembalikan seluruh data keranjang pesanan ke program utama
     return fadel_nama_pesan, fadel_harga_pesan, fadel_jumlah_pesan, fadel_subtotal_pesan
+
+
+# ============================================================
+# Pembuat: riziq - Anggota 2
+# Tugas: Menghitung diskon khusus & biaya tambahan sesuai aturan Kelompok 1
+# ============================================================
