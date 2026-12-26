@@ -98,3 +98,23 @@ def fadel_proses_pesanan(
             if fadel_kode_menu[fadel_i] == fadel_kode_input:
                 fadel_index = fadel_i
             fadel_i = fadel_i + 1
+
+ # Jika kode tidak ditemukan (-1), ulangi input dari awal
+        if fadel_index == -1:
+            print("Kode menu tidak valid. Silakan coba lagi.")
+            continue
+
+        # Cek apakah stok menu yang dipilih masih tersedia
+        if fadel_stok_menu[fadel_index] <= 0:
+            print("Stok menu habis. Silakan pilih menu lain.")
+            continue
+
+        # Meminta input jumlah porsi dan memvalidasinya tanpa penanganan error khusus
+        fadel_jumlah_input = input("Masukkan jumlah porsi: ").strip()
+        if fadel_jumlah_input == "":
+            print("Input jumlah tidak boleh kosong.")
+            continue
+        # .isdecimal() memastikan semua karakter adalah angka desimal (mencegah crash saat int())
+        if not fadel_jumlah_input.isdecimal():
+            print("Input jumlah harus berupa angka.")
+            continue
