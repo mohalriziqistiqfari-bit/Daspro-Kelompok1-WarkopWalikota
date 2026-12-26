@@ -325,3 +325,13 @@ def laily_laporan_harian(
                     laily_total_pendapatan = laily_total_pendapatan + int(laily_nilai_str)
                     laily_jumlah_transaksi = laily_jumlah_transaksi + 1
             laily_i = laily_i + 1
+
+        # Tampilkan hasil rekap pendapatan harian ke terminal
+        print()
+        print("=" * 50)
+        print("LAPORAN HARIAN WARKOP WALIKOTA")
+        print("=" * 50)
+        print("Jumlah Transaksi        :", laily_jumlah_transaksi)
+        print("Total Pendapatan Harian : Rp", laily_total_pendapatan)
+        print("=" * 50)
+        print("Detail laporan tersimpan di", laily_nama_file)
